@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obligatorio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <h1>Obligatorio</h1>
+
+    <!-- 1ER SECCION -->
+    <section id="sectionRegistro" class="seccion">
+        <h2>Registro de usuario</h2>
+
+        <form id="formRegistroUsuario">
+            <label for="txtClienteNombre">Nombre:</label>
+            <input type="text" id="txtClienteNombre" required> <br>
+            <label for="txtClienteApellido">Apellido:</label>
+            <input type="text" id="txtClienteApellido" required><br>
+            <label for="txtClienteNombreDeUsuario">Nombre de usuario:</label>
+            <input type="text" id="txtClienteNombreDeUsuario" required><br>
+            <label for="txtClienteContrasenia">Contraseña:</label>
+            <input type="text" id="txtClienteContrasenia" required><br>
+            <input type="button" value="Registarse" id="btnRegistroCliente"><br> <br>
+
+            <input type="button" value="¿Ya tienes una cuenta? Inicia Sesión aquí" id="btnRedirectInicio">
+        </form>
+    </section>
+
+    <section id="sectionInicio" class="seccion">
+        <h2>Iniciar sesion</h2>
+        <form id="formInicioSesion">
+            <label for="txtNombreDeUsuario">Nombre de usuario:</label>
+            <input type="text" id="txtNombreDeUsuario" required><br>
+            <label for="txtInicioSesionContrasenia">Contraseña:</label>
+            <input type="text" id="txtInicioSesionContrasenia" required><br>
+            <input type="button" value="Ingresar" id="btnInicioSesion"> <br> <br>
+
+            <input type="button" value="¿No tienes cuenta? Registrate aquí" id="btnRedirectRegistro">
+        </form>
+    </section>
+
+    <!--  -->
+    <hr>
+    <br>
+
+    <!-- 2DA SECCION -->
+    <section id="sectionCliente" class="seccion">
+        <h2>CONCIERTOS CON CUPOS DISPONIBLES</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nombre del concierto</th>
+                    <th>Artista</th>
+                    <th>Descripcion</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+
+                </tr>
+            </thead>
+
+            <tbody id="tablaConciertosCliente">
+
+            </tbody>
+        </table>
+        <br> <br>
+        <h2>RESERVAR ENTRADAS</h2>
+        <form id="formReservaDeEntradas">
+            <label for="selectReservaDeEntradas">Conciertos:</label>
+            <select id="selectReservaDeEntradas">
+
+            </select> <br>
+            <p>Cupos disponibles:<span id="spanCuposDispoEnReserva"></span></p>
+            <label for="nCantidadEntradasAReservar">Cantidad de entradas a reservar:</label>
+            <input type="number" id="nCantidadEntradasAReservar"> <br>
+
+            <input type="button" value="Reservar" id="btnReservaDeEntradas">
+        </form>
+        <br>
+
+        <h2>CONCIERTOS EN OFERTA</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nombre del concierto</th>
+                    <th>Artista</th>
+                    <th>Descripcion</th>
+                    <th>Precio</th>
+
+                </tr>
+            </thead>
+
+            <tbody id="tablaConciertosOfertaCliente">
+
+            </tbody>
+        </table>
+
+
+        <h3>RESERVAR ENTRADAS PARA CONCIERTOS EN OFERTA</h3>
+
+        <form id="formReservaDeEntradasOfrta">
+            <label for="slcConciertoOfertaCliente">Concierto:</label>
+            <select id="slcConciertoOfertaCliente">
+
+            </select><br>
+            <p>Cupos disponibles:<span id="spanCuposDispoEnReservaOferta"></span></p>
+            <label for="nCantidadEntradasAReservarOferta">Cantidad de entradas a reservar:</label>
+            <input type="number" id="nCantidadEntradasAReservarOferta">
+            <input type="button" value="Reservar" id="btnReservaDeEntradasOferta">
+        </form>
+        <br>
+
+        <h2>HISTORIAL DE RESERVAS</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre del concierto</th>
+                    <th>Cantidad de entradas</th>
+                    <th>Monto total</th>
+                    <th>Estado</th>
+                    <th>Cancelar reservas</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaHistorialCliente">
+
+            </tbody>
+        </table> <br>
+
+        <p>Saldo disponible: <span id="spanSaldoDispoCliente"></span></p>
+        <p>Monto final: <span id="spanMontoFinalCliente"></span></p>
+
+        <input type="button" value="Logout" id="btnLogoutCliente">
+
+
+    </section>
+
+
+    <!--                  -->
+
+    <!-- 3ER SECCION -->
+    <section id="sectionAdmin" class="seccion">
+        <h2>LISTADO DE RESERVAS</h2>
+
+        <h3>Entradas aprobadas</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de concierto</th>
+                    <th>Nombre de usuario</th>
+                    <th>ID de usuario</th>
+                    <th>Cantidad de entradas aprobadas</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaEntradasAprobadas">
+
+            </tbody>
+        </table>
+
+        <h3>Entradas pendientes</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de concierto</th>
+                    <th>Nombre de usuario</th>
+                    <th>ID de usuario</th>
+                    <th>Cantidad de entradas pendientes</th>
+                    <th>Aprobar entrada</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaEntradasPendientes">
+
+            </tbody>
+        </table><br>
+
+
+        <h3>Entradas canceladas</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de concierto</th>
+                    <th>Nombre de usuario</th>
+                    <th>ID de usuario</th>
+                    <th>Cantidad de entradas canceladas</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaEntradasCanceladas">
+                <tr>
+                    <td>Concierto "x"</td>
+                    <td>Nombre de usuario "x"</td>
+                    <td>ID "x"</td>
+                    <td>Cantidad canceladas "x"</td>
+                </tr>
+            </tbody>
+        </table><br>
+
+        <h2>AGREGAR CONCIERTOS</h2>
+
+        <form id="formAgregarConciertos">
+            <label for="txtNombreConcierto">Nombre del concierto:</label>
+            <input type="text" id="txtNombreConcierto" required> <br>
+            <label for="txtNombreArtista">Artista:</label>
+            <input type="text" id="txtNombreArtista" required><br>
+            <label for="nConciertoPrecio">Precio:</label>
+            <input type="number" id="nConciertoPrecio" required><br>
+            <label for="txtDescripcion">Descripcion:</label>
+            <input type="text" id="txtDescripcion" required><br>
+            <label for="selectImg">Imagen representativa</label>
+            <select id="selectImg">
+                <option value="img/Foto1.jpg">Foto C1</option>
+                <option value="img/Foto2.webp">Foto C2</option>
+                <option value="img/Foto3.webp">Foto C3</option>
+                <option value="img/Foto4.jpg">Foto C4</option>
+                <option value="img\Foto5.webp">Foto C5</option>
+            </select>
+            <br>
+            <img src="img/Foto1.jpg" id="imgEjemplo" alt="Foto"> <br>
+            <label for="nCuposDispo">Cupos disponibles:</label>
+            <input type="number" id="nCuposDispo" required> <br>
+
+            <p>En oferta:</p>
+            <label for="radioSi">Si</label>
+            <input type="radio" name="radioOferta"  id="radioSi" required>
+            <label for="radioNo">No</label>
+            <input type="radio" name="radioOferta"  id="radioNo" required>
+            <input type="button" value="Agregar" id="btnAgregarConciertos">
+        </form>
+
+        <h2>ADMINISTRACION DE CONCIERTOS</h2>
+
+        <h3>MODIFICAR CUPOS</h3>
+        <form id="formModificarCupos">
+            <label for="slcModificarCupos">Conciertos:</label>
+            <select id="slcModificarCupos">
+
+            </select> <br>
+            <p id="mostrarCupos"> Cantidad de cupos disponibles: </p>
+            <label for="cuposNuevos">Cantidad de cupos nuevos:</label>
+            <input type="number" id="cuposNuevos" required><br>
+            <input type="button" value="Ingresar" id="btnModificarCupos">
+        </form>
+
+        <h3>ACTIVAR O PAUSAR CONCIERTOS</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre del concierto</th>
+                    <th>Estado</th>
+                    <th>Activar/Pausar Concierto</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaConciertosAActivarOPausarAdmin">
+
+            </tbody>
+        </table>
+
+        <h3>MODIFICAR OFERTAS DE CONCIERTOS</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre del concierto</th>
+                    <th>Estado</th>
+                    <th>Agregar/Quitar oferta</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaConciertosOfertaAdmin">
+
+            </tbody>
+        </table>
+
+
+
+        <h3>INFORME DE GANANCIAS</h3>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de concierto</th>
+                    <th>Entradas vendidas</th>
+                    <th>Monto total generado</th>
+
+                </tr>
+            </thead>
+
+
+            <tbody id="tablaInformeGanancias">
+
+
+        </table><br>
+        <p>Monto total recaudado por todas las reservas:<span id="spanMontoTotalAdmin"></span></p><br>
+
+        <input type="button" value="Logout" id="btnLogoutAdmin">
+
+    </section>
+
+    <script src="js/clases.js"></script>
+    <script src="js/codigo.js"></script>
+</body>
+
+</html>
